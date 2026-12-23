@@ -28,5 +28,6 @@ The hero can have the text and background avatars of snow man which are interact
 Add micro interactions.
 It should be mobile responsive too.
 Avoid too much textl; avoid vibe-coded stuff and all.
+Create the christmas avatars. 
 
 Add all memorable things for christmas that make the website look realistic and relatable.
