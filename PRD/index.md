@@ -24,6 +24,9 @@ Series of christmas songs should be playing as they move throught the website.
 Website should have a seo images.
 Make use of the right colors. Add snow effects to the website as well. 
 Just come up with something very elegant. 
+The hero can have the text and background avatars of snow man which are interactive
+Add micro interactions.
+It should be mobile responsive too.
+Avoid too much textl; avoid vibe-coded stuff and all.
 
-the hero can have the text and backgroudn avatars of snow man.
-
+Add all memorable things for christmas that make the website look realistic and relatable.
