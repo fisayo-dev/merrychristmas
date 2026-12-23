@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Merry Christmas
 
-## Getting Started
+Write a Christmas letter, seal it with a passcode, and share the link. Only someone with the passcode can read it.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
+npm run db:migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create `.env.local` first:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | What it is |
+| --- | --- |
+| `DATABASE_URL` | Neon pooled connection string |
+| `DATABASE_URL_UNPOOLED` | Neon direct connection string, used for migrations |
+| `ARCJET_KEY` | Arcjet site key. Optional in development, required in production |
+| `LETTER_SECRET` | A random key: `openssl rand -base64 32` |
+| `NEXT_PUBLIC_SITE_URL` | Your public address. Optional on Vercel |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Never change or lose `LETTER_SECRET`.** Letters already sent can't be opened without it.
 
-## Learn More
+## How letters stay private
 
-To learn more about Next.js, take a look at the following resources:
+1. The browser stretches the passcode (PBKDF2, 600,000 rounds) and derives two separate keys from it.
+2. One key encrypts the message and both names (AES-256-GCM). It never leaves the device.
+3. The other is sent as proof of the passcode. The server stores only a keyed hash of it.
+4. The server encrypts the letter again with `LETTER_SECRET`, so a leaked database can't be used to guess passcodes.
+5. Five wrong tries lock a letter for 15 minutes. Arcjet limits requests and blocks bots.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A forgotten passcode can't be recovered.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tests
 
-## Deploy on Vercel
+```bash
+npm test           # encryption, lockout, songs, countdown
+npm run test:e2e   # full flow in Chrome, on an in-memory database
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Database changes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Edit `lib/server/schema.ts`, run `npm run db:generate`, and commit the new file in `drizzle/`. GitHub Actions applies it when it reaches `main`, using the `DATABASE_URL_UNPOOLED` repository secret.
+
+## Credits
+
+The carols are traditional and in the public domain; the music box is synthesised in the browser. Berkshire Swash is used under the SIL Open Font License (`assets/BerkshireSwash-OFL.txt`).

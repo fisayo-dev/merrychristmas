@@ -1,0 +1,18 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch({ channel: "chrome" });
+const p = await b.newPage(); p.setDefaultTimeout(20000);
+const t0 = Date.now(); const lap = (s: string) => console.log(((Date.now() - t0) / 1000).toFixed(1), s);
+p.on("console", m => m.type() === "error" && console.log("console:", m.text().slice(0, 300)));
+p.on("requestfailed", r => console.log("failed", r.url().slice(0,120), r.failure()?.errorText));
+const fps = () => p.evaluate(() => new Promise<number>(r => { let n = 0; const s = performance.now(); const f = () => { n++; if (performance.now() - s < 1500) requestAnimationFrame(f); else r(Math.round(n / 1.5)); }; requestAnimationFrame(f); }));
+await p.goto("http://localhost:3107/"); lap("home"); lap("fps home " + await fps());
+await p.goto("http://localhost:3107/write"); lap("write"); lap("fps write " + await fps());
+lap("pbkdf2 ms " + await p.evaluate(async () => { const s = performance.now(); const k = await crypto.subtle.importKey("raw", new Uint8Array(9), "PBKDF2", false, ["deriveBits"]); await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new Uint8Array(16), iterations: 600000 }, k, 256); return Math.round(performance.now() - s); }));
+await p.getByLabel("Who’s writing?").fill("Tobi"); await p.getByRole("button", { name: "Pick up the pen" }).click(); lap("you done");
+await p.getByLabel("Dear").fill("Ada"); await p.getByLabel("Your message").fill("Hello"); await p.getByRole("button", { name: "Fold it up" }).click(); lap("letter done");
+await p.getByRole("button", { name: "Suggest one" }).click(); lap("suggest");
+await p.getByRole("button", { name: "Seal and send" }).click(); lap("clicked send");
+await p.getByTestId("link").waitFor(); lap("sent"); lap("fps sent " + await fps());
+const link = (await p.getByTestId("link").textContent())!;
+await p.goto(link, { waitUntil: "commit" }); lap("letter commit"); await p.waitForLoadState("domcontentloaded"); lap("letter dcl"); await p.waitForLoadState("load"); lap("letter load"); lap("fps letter " + await fps());
+await b.close();
