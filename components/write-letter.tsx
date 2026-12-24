@@ -263,11 +263,11 @@ function Seal({
   return (
     <form className="rise mx-auto max-w-md" onSubmit={submit}>
       <Envelope name={to} />
-      <div className="mt-8">
-        <label className="block text-center">
+      <div className="mt-8 grid justify-center ">
+        <label className="grid justify-center text-center">
           <span className="font-display text-2xl text-ruby">Choose a passcode</span>
           <input
-            className="field mt-3"
+            className="text-center field mt-3"
             value={passcode}
             onChange={(event) => onPasscode(event.target.value)}
             maxLength={LIMITS.passcodeMax}
@@ -280,7 +280,7 @@ function Seal({
           />
         </label>
         <button
-          type="button"
+          // type="button"
           className="link mt-3"
           onClick={() => {
             onPasscode(suggestPasscode());
