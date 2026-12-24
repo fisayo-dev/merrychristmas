@@ -34,6 +34,8 @@ test("write, seal, share and open a letter", async ({ page, browser, contextOpti
   const reader = await visitor.newPage();
   reader.on("pageerror", (error) => problems.push(error.message));
   await reader.goto(link);
+  // The loading envelope says "For xxx" too, so wait for the real one to replace it.
+  await expect(reader.getByRole("button", { name: "Open the letter" })).toBeVisible();
   await expect(reader.getByText("For xxx")).toBeVisible();
   expect(await reader.content()).not.toMatch(/Ada|Tobi|chin chin/);
 
