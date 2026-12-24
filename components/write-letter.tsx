@@ -78,7 +78,7 @@ function Desk() {
         </label>
         <textarea
           aria-label="Your message"
-          className="ruled mt-6 block min-h-64 w-full resize-none text-lg !leading-8 [field-sizing:content] focus:outline-none"
+          className="ruled mt-6 block h-64 w-full resize-none overflow-y-scroll pr-2 text-lg !leading-8 focus:outline-none"
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           maxLength={LIMITS.message}
