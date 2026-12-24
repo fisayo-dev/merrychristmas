@@ -280,7 +280,7 @@ function Seal({
           />
         </label>
         <button
-          // type="button"
+          type="button"
           className="link mt-3"
           onClick={() => {
             onPasscode(suggestPasscode());
