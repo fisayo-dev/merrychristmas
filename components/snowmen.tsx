@@ -12,34 +12,34 @@ type Look = {
 };
 
 const FAMILY: Look[] = [
-  { name: "Pip", scarf: "#f0b95b", scarfDark: "#cf9336", hat: "bobble", size: "w-[23%]" },
-  { name: "Mr Frost", scarf: "#b3263c", scarfDark: "#8d1c30", hat: "top", size: "w-[38%]" },
-  { name: "Juniper", scarf: "#3a7d5c", scarfDark: "#286046", hat: "bowler", size: "w-[31%]" },
+  { name: "Pip", scarf: "#d9a441", scarfDark: "#a8741f", hat: "bobble", size: "w-[23%]" },
+  { name: "Mr Frost", scarf: "#c4161f", scarfDark: "#8d0f1a", hat: "top", size: "w-[38%]" },
+  { name: "Juniper", scarf: "#2c6846", scarfDark: "#1c4630", hat: "bowler", size: "w-[31%]" },
 ];
 
 const HATS = {
   top: (
     <>
-      <path d="M72 2h56l-3 40H75z" fill="#232d36" />
-      <path d="M74 27h52l-1 12H75z" fill="#b3263c" />
-      <rect x="56" y="37" width="88" height="9" rx="4.5" fill="#1a232b" />
-      <path d="M116 30c8-10 16-8 17-6-3 6-9 9-17 6zM114 30c-2-10 4-15 7-15 2 6 0 12-7 15z" fill="#3a7d5c" />
-      <circle cx="115" cy="31" r="3.4" fill="#e2495c" />
+      <path d="M72 2h56l-3 40H75z" fill="#2b2426" />
+      <path d="M74 27h52l-1 12H75z" fill="#c4161f" />
+      <rect x="56" y="37" width="88" height="9" rx="4.5" fill="#1f191b" />
+      <path d="M116 30c8-10 16-8 17-6-3 6-9 9-17 6zM114 30c-2-10 4-15 7-15 2 6 0 12-7 15z" fill="#3a7a4c" />
+      <circle cx="115" cy="31" r="3.4" fill="#dc1f2a" />
     </>
   ),
   bobble: (
     <>
-      <path d="M62 44C62 12 84 4 100 4s38 8 38 40z" fill="#b3263c" />
-      <path d="M66 28l9-8 9 8 9-8 9 8 9-8 9 8 9-8 6 7" fill="none" stroke="#fbf3e2" strokeWidth="4" strokeLinejoin="round" />
-      <rect x="57" y="36" width="86" height="13" rx="6.5" fill="#fbf3e2" />
-      <circle cx="100" cy="3" r="11" fill="#fbf3e2" />
+      <path d="M62 44C62 12 84 4 100 4s38 8 38 40z" fill="#c4161f" />
+      <path d="M66 28l9-8 9 8 9-8 9 8 9-8 9 8 9-8 6 7" fill="none" stroke="#fff6e4" strokeWidth="4" strokeLinejoin="round" />
+      <rect x="57" y="36" width="86" height="13" rx="6.5" fill="#fff6e4" />
+      <circle cx="100" cy="3" r="11" fill="#fff6e4" />
     </>
   ),
   bowler: (
     <>
-      <path d="M68 42c0-26 14-34 32-34s32 8 32 34z" fill="#5a3a2a" />
-      <path d="M68 32h64v10H68z" fill="#f0b95b" />
-      <path d="M50 40c16 8 84 8 100 0 2 8-8 11-50 11s-52-3-50-11z" fill="#452b1f" />
+      <path d="M68 42c0-26 14-34 32-34s32 8 32 34z" fill="#285c40" />
+      <path d="M68 32h64v10H68z" fill="#d9a441" />
+      <path d="M50 40c16 8 84 8 100 0 2 8-8 11-50 11s-52-3-50-11z" fill="#1c4630" />
     </>
   ),
 };
@@ -56,43 +56,38 @@ function Snowman({ look, index }: { look: Look; index: number }) {
       type="button"
       onClick={greet}
       aria-label={`Say hello to ${look.name}`}
-      className={`snowman group relative -mx-[2%] cursor-pointer ${look.size}`}
+      className={`snowman group relative -mx-[2%] ${look.size}`}
       style={{ animationDelay: `${index * -1.3}s` }}
     >
       <svg viewBox="0 0 200 300" className="block w-full overflow-visible">
-        <ellipse cx="100" cy="290" rx="82" ry="10" fill="#8fb0b8" opacity=".5" />
+        <ellipse cx="100" cy="290" rx="82" ry="10" fill="#8a6536" opacity=".28" />
         <g fill="none" stroke="#5b3b28" strokeWidth="5.5" strokeLinecap="round">
           <path d="M58 150C40 142 28 128 14 122M27 128l-3-15M22 125l-14 6" />
           <g key={tips} className={tips ? "wave" : undefined}>
             <path d="M142 150c18-8 30-22 44-32M175 126l1-16M181 121l14 2" />
           </g>
         </g>
-        <circle cx="100" cy="228" r="64" fill="#eef5f7" />
-        <path d="M100 292a64 64 0 0060-86 64 64 0 01-116 54 64 64 0 0056 32z" fill="#cfe0e6" />
-        <circle cx="100" cy="152" r="47" fill="#f7fbfc" />
-        <path d="M100 199a47 47 0 0044-63 47 47 0 01-85 39 47 47 0 0041 24z" fill="#d9e7ec" />
-        <circle cx="100" cy="80" r="40" fill="#fdfefe" />
-        <path d="M100 120a40 40 0 0038-53 40 40 0 01-72 33 40 40 0 0034 20z" fill="#e1ecf0" />
+        <circle cx="100" cy="228" r="64" fill="url(#snowball)" />
+        <ellipse cx="100" cy="190" rx="38" ry="9" fill="#8ea6b0" opacity=".28" />
+        <circle cx="100" cy="152" r="47" fill="url(#snowball)" />
+        <circle cx="100" cy="80" r="40" fill="url(#snowball)" />
         <g fill="#2a2f36">
           <circle cx="100" cy="146" r="4.6" />
           <circle cx="100" cy="166" r="4.6" />
           <circle cx="100" cy="218" r="5" />
         </g>
-        <g>
-          <ellipse cx="85" cy="72" rx="8" ry="9" fill="#fff" stroke="#c3d3da" strokeWidth="1.5" />
-          <ellipse cx="115" cy="72" rx="8" ry="9" fill="#fff" stroke="#c3d3da" strokeWidth="1.5" />
-          <g className="pupils" fill="#1d2329">
-            <circle cx="85" cy="72" r="4.8" />
-            <circle cx="115" cy="72" r="4.8" />
-            <circle cx="86.6" cy="70.2" r="1.5" fill="#fff" />
-            <circle cx="116.6" cy="70.2" r="1.5" fill="#fff" />
-          </g>
+        <g className="pupils" fill="#231a1a">
+          <circle cx="86" cy="73" r="4.4" />
+          <circle cx="114" cy="73" r="4.4" />
+          <circle cx="87.4" cy="71.4" r="1.3" fill="#fff" />
+          <circle cx="115.4" cy="71.4" r="1.3" fill="#fff" />
         </g>
-        <g fill="#e8746a" opacity=".4">
-          <circle cx="73" cy="88" r="7" />
-          <circle cx="127" cy="88" r="7" />
+        <g fill="#e06a5c" opacity=".3">
+          <circle cx="73" cy="88" r="6" />
+          <circle cx="127" cy="88" r="6" />
         </g>
-        <path d="M97 80l30 8-29 5c-6-2-6-11-1-13z" fill="#ea8437" />
+        <path d="M97 80l31 8-30 5c-6-2-6-11-1-13z" fill="#e07a2c" />
+        <path d="M96 88l32 0-30 5c-3-1-3-3-2-5z" fill="#b95a18" />
         <g fill="#2a2f36">
           <circle cx="82" cy="98" r="2.4" />
           <circle cx="90" cy="103" r="2.4" />
@@ -120,13 +115,13 @@ export function Snowmen() {
     const look = (event: PointerEvent) => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        for (const snowman of ref.current?.children ?? []) {
+        for (const snowman of ref.current?.querySelectorAll<HTMLElement>(".snowman") ?? []) {
           const box = snowman.getBoundingClientRect();
           const dx = event.clientX - (box.left + box.width / 2);
           const dy = event.clientY - (box.top + box.height * 0.24);
           const distance = Math.hypot(dx, dy) || 1;
           const reach = Math.min(1, distance / 120) * 3.4;
-          const { style } = snowman as HTMLElement;
+          const { style } = snowman;
           style.setProperty("--look-x", `${(dx / distance) * reach}px`);
           style.setProperty("--look-y", `${(dy / distance) * reach}px`);
         }
@@ -143,6 +138,14 @@ export function Snowmen() {
 
   return (
     <div ref={ref} className="flex items-end justify-center">
+      <svg width="0" height="0" className="absolute" aria-hidden>
+        <radialGradient id="snowball" cx=".36" cy=".28" r=".82">
+          <stop stopColor="#fff" />
+          <stop offset=".5" stopColor="#f6f8f8" />
+          <stop offset=".82" stopColor="#d3dfe3" />
+          <stop offset="1" stopColor="#aabfc7" />
+        </radialGradient>
+      </svg>
       {FAMILY.map((look, index) => (
         <Snowman key={look.name} look={look} index={index} />
       ))}

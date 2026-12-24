@@ -9,7 +9,6 @@ import { LIMITS, type Letter, type OpenResult } from "@/lib/letter";
 import { Envelope } from "./envelope";
 import { useBrowserValue } from "./hooks";
 import { LetterPaper } from "./letter-paper";
-import { Fireplace } from "./scenery";
 
 type Failure = { triesLeft?: number; minutes?: number };
 
@@ -95,8 +94,7 @@ export function OpenLetter({ id, salt }: { id: string; salt: string }) {
         <div className="unfold relative z-10">
           <LetterPaper letter={letter} />
         </div>
-        <Fireplace className="mx-auto -mt-3 w-full max-w-xl" />
-        <div className="relative z-10 -mt-1 flex justify-center border-t-8 border-[#5b3626] pt-7">
+        <div className="mt-10 flex justify-center">
           <Link href="/write" className="btn">Write one back</Link>
         </div>
       </div>
@@ -105,13 +103,13 @@ export function OpenLetter({ id, salt }: { id: string; salt: string }) {
 
   return (
     <form className="mx-auto max-w-md" onSubmit={open}>
-      <h1 className="mb-7 text-center font-display text-3xl">A letter is waiting</h1>
+      <h1 className="mb-8 text-center font-display text-[clamp(2.2rem,6vw,3.25rem)] leading-tight text-ruby">A letter is waiting</h1>
       <div key={error.count} className={error.count ? "nudge" : undefined}>
         <Envelope name={recipient ?? "xxx"} open={stage === "cracking"} />
       </div>
-      <div className={`paper mt-7 px-6 py-7 transition-opacity ${stage === "cracking" ? "opacity-0" : ""}`}>
+      <div className={`paper mt-9 px-9 py-9 transition-opacity ${stage === "cracking" ? "opacity-0" : ""}`}>
         <label className="block">
-          <span className="font-display text-2xl text-berry">What’s the passcode?</span>
+          <span className="font-display text-2xl text-ruby">What’s the passcode?</span>
           <input
             className="field mt-3"
             value={passcode}
@@ -124,7 +122,7 @@ export function OpenLetter({ id, salt }: { id: string; salt: string }) {
             required
           />
         </label>
-        <p id={hint} role="alert" className="mt-3 min-h-6 text-berry">{error.text}</p>
+        <p id={hint} role="alert" className="mt-3 min-h-6 text-wine">{error.text}</p>
         <button className="btn mt-3 w-full" disabled={stage !== "sealed"}>
           {stage === "sealed" ? "Break the seal" : "Opening…"}
         </button>

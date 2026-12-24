@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Boughs } from "@/components/boughs";
 import { Envelope } from "@/components/envelope";
 import { OpenLetter } from "@/components/open-letter";
 import { isLetterId } from "@/lib/letter";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "A letter is waiting for you",
     // Setting openGraph here drops the inherited image, so name it again.
-    images: { url: "/opengraph-image", width: 1200, height: 630 },
+    images: { url: "/l/opengraph-image", width: 1200, height: 630 },
     description: "Someone wrote you a Christmas letter. You’ll need their passcode to open it.",
   },
   robots: { index: false, follow: false },
@@ -22,7 +23,9 @@ export const metadata: Metadata = {
 
 export default function LetterPage({ params }: PageProps<"/l/[id]">) {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-28 pt-24">
+    <main className="relative min-h-dvh overflow-hidden px-4 pb-28 pt-[clamp(11rem,18vw,13rem)] lg:pt-32">
+      <Boughs quiet />
+      <div className="relative z-10">
       <Suspense
         fallback={
           <div className="mx-auto max-w-md pt-16">
@@ -32,6 +35,7 @@ export default function LetterPage({ params }: PageProps<"/l/[id]">) {
       >
         <SealedLetter params={params} />
       </Suspense>
+      </div>
     </main>
   );
 }

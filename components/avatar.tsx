@@ -32,7 +32,7 @@ const Smile = ({ y = 62, w = 6 }) => (
 const ART: Record<AvatarId, { name: string; sky: string; art: ReactNode }> = {
   santa: {
     name: "Santa",
-    sky: "#2c6152",
+    sky: "#1c4630",
     art: (
       <>
         <path d="M14 104c2-20 16-28 36-28s34 8 36 28z" fill="#b3263c" />
@@ -49,7 +49,7 @@ const ART: Record<AvatarId, { name: string; sky: string; art: ReactNode }> = {
   },
   snowman: {
     name: "Snowman",
-    sky: "#315f7d",
+    sky: "#b98a3a",
     art: (
       <>
         <circle cx="50" cy="100" r="30" fill="#e6eff3" />
@@ -73,7 +73,7 @@ const ART: Record<AvatarId, { name: string; sky: string; art: ReactNode }> = {
   },
   reindeer: {
     name: "Reindeer",
-    sky: "#7a2638",
+    sky: "#8d0f1a",
     art: (
       <>
         <g fill="none" stroke="#d9b48a" strokeWidth="4.5" strokeLinecap="round">
@@ -92,7 +92,7 @@ const ART: Record<AvatarId, { name: string; sky: string; art: ReactNode }> = {
   },
   elf: {
     name: "Elf",
-    sky: "#a8632b",
+    sky: "#d9a441",
     art: (
       <>
         <path d="M20 104c2-18 14-24 30-24s28 6 30 24z" fill="#2c6b4c" />
@@ -111,7 +111,7 @@ const ART: Record<AvatarId, { name: string; sky: string; art: ReactNode }> = {
   },
   gingerbread: {
     name: "Gingerbread",
-    sky: "#3b5a78",
+    sky: "#1c4630",
     art: (
       <>
         <path d="M16 104c-2-14 6-24 34-24s36 10 34 24z" fill="#b06a35" />
@@ -133,7 +133,7 @@ const ART: Record<AvatarId, { name: string; sky: string; art: ReactNode }> = {
   },
   penguin: {
     name: "Penguin",
-    sky: "#6fa3b5",
+    sky: "#b3131e",
     art: (
       <>
         <path d="M14 106C12 60 24 22 50 22s38 38 36 84z" fill="#22303a" />
@@ -151,7 +151,7 @@ const ART: Record<AvatarId, { name: string; sky: string; art: ReactNode }> = {
   },
   bear: {
     name: "Polar bear",
-    sky: "#24494f",
+    sky: "#8d0f1a",
     art: (
       <>
         <path d="M16 106c0-20 14-28 34-28s34 8 34 28z" fill="#2c6b4c" />
@@ -171,7 +171,7 @@ const ART: Record<AvatarId, { name: string; sky: string; art: ReactNode }> = {
   },
   angel: {
     name: "Angel",
-    sky: "#5b4a7c",
+    sky: "#b98a3a",
     art: (
       <>
         <path d="M34 78C18 56 4 58 3 70c-1 14 14 24 33 22zM66 78c16-22 30-20 31-8 1 14-14 24-33 22z" fill="#fbf7ee" />

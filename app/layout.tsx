@@ -1,15 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Berkshire_Swash, Lora } from "next/font/google";
+import { Elsie, Lora, Whisper } from "next/font/google";
 import { MusicPlayer } from "@/components/music-player";
 import { Snowfall } from "@/components/snowfall";
-import { StringLights } from "@/components/string-lights";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const berkshire = Berkshire_Swash({
-  variable: "--font-berkshire",
+const elsie = Elsie({
+  variable: "--font-elsie",
   weight: "400",
   subsets: ["latin", "latin-ext"],
+});
+
+const whisper = Whisper({
+  variable: "--font-whisper",
+  weight: "400",
+  subsets: ["latin"],
 });
 
 const lora = Lora({
@@ -29,13 +34,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#0a1f24" };
+export const viewport: Viewport = { themeColor: "#fbf7f1" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${berkshire.variable} ${lora.variable} antialiased`}>
+    <html lang="en" className={`${elsie.variable} ${whisper.variable} ${lora.variable} antialiased`}>
       <body>
-        <StringLights />
         {children}
         <Snowfall />
         <MusicPlayer />

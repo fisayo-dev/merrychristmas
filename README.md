@@ -39,10 +39,14 @@ npm test           # encryption, lockout, songs, countdown
 npm run test:e2e   # full flow in Chrome, on an in-memory database
 ```
 
+## Artwork
+
+`node scripts/draw-art.mjs` draws every illustration, the cursors and the logo into `public/art` and `app/icon.svg`. Edit the script, not the SVGs. `app/favicon.ico` is rendered from `app/icon.svg`.
+
 ## Database changes
 
 Edit `lib/server/schema.ts`, run `npm run db:generate`, and commit the new file in `drizzle/`. GitHub Actions applies it when it reaches `main`, using the `DATABASE_URL_UNPOOLED` repository secret.
 
 ## Credits
 
-The carols are traditional and in the public domain; the music box is synthesised in the browser. Berkshire Swash is used under the SIL Open Font License (`assets/BerkshireSwash-OFL.txt`).
+The carols are traditional and in the public domain; the music box is synthesised in the browser. Elsie and Whisper are used under the SIL Open Font License (`assets/*-OFL.txt`).

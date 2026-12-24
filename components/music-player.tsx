@@ -24,7 +24,7 @@ export function MusicPlayer() {
   return (
     <div
       data-player
-      className="fixed bottom-4 right-4 z-40 flex items-center rounded-full bg-night/85 text-sm text-cream shadow-lg ring-1 ring-gold/40 backdrop-blur"
+      className="fixed bottom-4 right-4 z-50 flex items-center rounded-full bg-paper text-sm text-wine shadow-[0_8px_20px_-6px_#6b451c88] ring-1 ring-gold"
     >
       <button
         type="button"
@@ -37,7 +37,7 @@ export function MusicPlayer() {
           <path d="M9 18V6l10-2v12" />
           <circle cx="6.5" cy="18" r="2.5" fill="currentColor" />
           <circle cx="16.5" cy="16" r="2.5" fill="currentColor" />
-          {!playing && <path d="M3 3l18 18" stroke="#f0b95b" strokeWidth="2.2" />}
+          {!playing && <path d="M3 3l18 18" strokeWidth="1.8" />}
         </svg>
       </button>
       {playing && (

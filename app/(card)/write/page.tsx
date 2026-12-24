@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Popup } from "@/components/popup";
 import { WriteLetter } from "@/components/write-letter";
 
 export const metadata: Metadata = {
@@ -8,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function WritePage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-24">
+    <Popup label="Write a letter">
       <WriteLetter />
-    </main>
+    </Popup>
   );
 }

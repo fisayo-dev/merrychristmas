@@ -23,5 +23,5 @@ function text() {
 
 export function Countdown() {
   const label = useSyncExternalStore(subscribe, text, () => "");
-  return <p className="min-h-6 text-gold tabular-nums">{label}</p>;
+  return <p className="mt-8 min-h-7 text-lg tabular-nums text-fir">{label}</p>;
 }

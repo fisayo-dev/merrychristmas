@@ -15,7 +15,7 @@ type Step = "you" | "letter" | "seal" | "sent";
 
 export function WriteLetter() {
   const ready = useBrowserValue(() => true, false);
-  return ready ? <Desk /> : <div className="paper min-h-[28rem]" />;
+  return ready ? <Desk /> : <div className="min-h-[28rem]" />;
 }
 
 function Desk() {
@@ -58,14 +58,14 @@ function Desk() {
   if (step === "letter") {
     return (
       <form
-        className="paper rise px-6 py-9 sm:px-12"
+        className="rise"
         onSubmit={(event) => {
           event.preventDefault();
           if (to.trim() && message.trim()) setStep("seal");
         }}
       >
         <label className="flex items-baseline gap-3">
-          <span className="font-display text-3xl text-berry">Dear</span>
+          <span className="font-display text-4xl text-ruby">Dear</span>
           <input
             className="field font-display !text-2xl"
             value={to}
@@ -98,7 +98,7 @@ function Desk() {
             <Avatar id={avatar} className="size-14 shrink-0 transition-transform hover:-rotate-6" />
             <span className="min-w-0">
               With love,
-              <span className="block truncate font-display text-xl text-berry">{name}</span>
+              <span className="block truncate font-script text-4xl leading-tight text-wine">{name}</span>
             </span>
           </button>
           <button className="btn">Fold it up</button>
@@ -169,16 +169,16 @@ function AboutYou({
   const group = useId();
   return (
     <form
-      className="paper rise px-6 py-9 sm:px-12"
+      className="rise"
       onSubmit={(event) => {
         event.preventDefault();
         if (name.trim()) onDone();
       }}
     >
       <label className="block">
-        <span className="font-display text-3xl text-berry">Who’s writing?</span>
+        <span className="block text-center font-display text-4xl text-ruby">Who’s writing?</span>
         <input
-          className="field mt-4"
+          className="field mt-6 text-center"
           value={name}
           onChange={(event) => onName(event.target.value)}
           maxLength={LIMITS.name}
@@ -191,7 +191,7 @@ function AboutYou({
         <legend className="sr-only">Choose your picture</legend>
         <div className="grid grid-cols-4 gap-3 sm:gap-5">
           {AVATARS.map((id, index) => (
-            <label key={id} className="cursor-pointer">
+            <label key={id}>
               <input
                 type="radio"
                 name={group}
@@ -206,13 +206,13 @@ function AboutYou({
               />
               <Avatar
                 id={id}
-                className="w-full ring-gold ring-offset-4 ring-offset-cream transition duration-200 hover:-translate-y-1 hover:rotate-3 peer-checked:scale-105 peer-checked:ring-4 peer-focus-visible:outline-3 peer-focus-visible:outline-berry"
+                className="w-full ring-gold ring-offset-4 ring-offset-paper transition duration-200 hover:-translate-y-1 hover:rotate-3 peer-checked:scale-105 peer-checked:ring-2 peer-focus-visible:outline-3 peer-focus-visible:outline-wine"
               />
             </label>
           ))}
         </div>
       </fieldset>
-      <button className="btn mt-9 w-full">Pick up the pen</button>
+      <button className="btn mt-10 w-full">Pick up the pen</button>
     </form>
   );
 }
@@ -263,9 +263,9 @@ function Seal({
   return (
     <form className="rise mx-auto max-w-md" onSubmit={submit}>
       <Envelope name={to} />
-      <div className="paper mt-7 px-6 py-7">
+      <div className="mt-8">
         <label className="block">
-          <span className="font-display text-2xl text-berry">Choose a passcode</span>
+          <span className="font-display text-2xl text-ruby">Choose a passcode</span>
           <input
             className="field mt-3"
             value={passcode}
@@ -281,7 +281,7 @@ function Seal({
         </label>
         <button
           type="button"
-          className="mt-3 text-berry underline decoration-gold decoration-2 underline-offset-4"
+          className="link mt-3"
           onClick={() => {
             onPasscode(suggestPasscode());
             chime(3);
@@ -289,10 +289,7 @@ function Seal({
         >
           Suggest one
         </button>
-        <p id={hint} className="mt-4 text-sm text-bark">
-          Only this opens the letter. If it’s lost, nobody can recover it.
-        </p>
-        <p role="alert" className="mt-2 text-berry empty:hidden">{error}</p>
+        <p role="alert" className="mt-2 text-wine empty:hidden">{error}</p>
         <div className="mt-6 flex gap-3">
           <button type="button" className="btn btn-quiet" onClick={onBack} disabled={busy}>
             Back
@@ -344,20 +341,20 @@ function Sent({
     <section className="rise mx-auto max-w-md">
       <Envelope name={to}>
         <svg viewBox="0 0 90 90" className="stamp absolute right-[5%] top-[7%] w-[21%]" aria-hidden>
-          <g fill="none" stroke="#fbf3e2" strokeWidth="3">
+          <g fill="none" stroke="#f3cf86" strokeWidth="3">
             <circle cx="45" cy="45" r="40" />
             <circle cx="45" cy="45" r="32" strokeWidth="1.5" />
           </g>
-          <path d="M45 20l8 13h-5l8 12h-6l9 13H49v9h-8v-9H31l9-13h-6l8-12h-5z" fill="#fbf3e2" />
+          <path d="M45 20l8 13h-5l8 12h-6l9 13H49v9h-8v-9H31l9-13h-6l8-12h-5z" fill="#f3cf86" />
         </svg>
       </Envelope>
-      <div className="paper mt-7 px-6 py-7">
-        <h1 className="font-display text-3xl text-berry">Sealed. Now send it.</h1>
-        <p className="mt-4 truncate rounded bg-[#f3e3c4] px-3 py-2 text-sm" data-testid="link">{link}</p>
+      <div className="mt-8">
+        <h1 className="text-center font-display text-3xl text-ruby">Sealed. Now send it.</h1>
+        <p className="mt-4 truncate rounded bg-[#f8e9cc] px-3 py-2 text-sm" data-testid="link">{link}</p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <CopyButton text={link} label="Copy link" className="btn" />
           <a
-            className="btn !bg-moss ![box-shadow:0_3px_0_#1a4530]"
+            className="btn btn-fir"
             href={`https://wa.me/?text=${encodeURIComponent(`${invite} ${link}`)}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -374,23 +371,23 @@ function Sent({
             </button>
           )}
         </div>
-        <div className="mt-7 border-t-2 border-dashed border-[#dfc7a3] pt-5">
+        <div className="mt-7 border-t border-[#d9b06a] pt-5">
           <p className="text-sm text-bark">Tell them the passcode another way</p>
           <div className="mt-1 flex items-center justify-between gap-3">
             <strong className="text-xl [overflow-wrap:anywhere]" data-testid="passcode">{passcode}</strong>
             <CopyButton
               text={passcode}
               label="Copy"
-              className="min-h-11 px-2 text-berry underline decoration-gold decoration-2 underline-offset-4"
+              className="link min-h-11 px-2"
             />
           </div>
         </div>
       </div>
       <div className="mt-6 flex justify-center gap-7">
-        <button type="button" className="min-h-11 underline underline-offset-4" onClick={onAgain}>
+        <button type="button" className="link min-h-11" onClick={onAgain}>
           Write another
         </button>
-        <Link href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">
+        <Link href="/" className="link inline-flex min-h-11 items-center">
           Home
         </Link>
       </div>

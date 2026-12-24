@@ -18,14 +18,25 @@ export function Snowfall() {
     let frame = 0;
     let last = 0;
 
+    // White on ivory needs an edge, so each flake carries a faint shadow.
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 32;
+    const stamp = sprite.getContext("2d")!;
+    const glow = stamp.createRadialGradient(16, 17, 6, 16, 17, 14);
+    glow.addColorStop(0, "#a9834f70");
+    glow.addColorStop(1, "#a9834f00");
+    stamp.fillStyle = glow;
+    stamp.fillRect(0, 0, 32, 32);
+    stamp.fillStyle = "#fff";
+    stamp.beginPath();
+    stamp.arc(16, 15, 8, 0, Math.PI * 2);
+    stamp.fill();
+
     const draw = () => {
       pen.clearRect(0, 0, width, height);
-      pen.fillStyle = "#fff";
       for (const { x, y, r } of flakes) {
-        pen.globalAlpha = 0.3 + r * 0.17;
-        pen.beginPath();
-        pen.arc(x, y, r, 0, Math.PI * 2);
-        pen.fill();
+        pen.globalAlpha = 0.45 + r * 0.17;
+        pen.drawImage(sprite, x - r * 2, y - r * 2, r * 4, r * 4);
       }
     };
 
@@ -93,7 +104,7 @@ export function Snowfall() {
     <canvas
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-30 h-full w-full"
+      className="pointer-events-none fixed inset-0 z-[5] h-full w-full"
     />
   );
 }
