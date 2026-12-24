@@ -12,7 +12,7 @@ export function Envelope({
 }) {
   return (
     <div className="envelope" data-open={open}>
-      <div className="absolute inset-x-[6%] bottom-[8%] top-[6%] rounded bg-paper" />
+      <div className="envelope-letter" />
       <div className="envelope-front" />
       <div className="envelope-flap" />
       <div className="absolute left-1/2 top-[56%] w-[20%] -translate-x-1/2 -translate-y-1/2 drop-shadow-md" aria-hidden>

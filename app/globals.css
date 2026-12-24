@@ -245,7 +245,7 @@ textarea {
     inset: 0 0 42%;
     filter: drop-shadow(0 5px 5px #4d051077);
     transform-origin: top;
-    transition: transform 0.6s 0.45s ease-in;
+    transition: transform 0.7s 0.4s ease-in-out, z-index 0s 0.75s;
   }
   /* A gilt edge, then the ruby paper laid just inside it. */
   .envelope-flap::before,
@@ -262,7 +262,44 @@ textarea {
     background: linear-gradient(#cf2430, #ab1521);
   }
   .envelope[data-open="true"] .envelope-flap {
-    transform: rotateX(100deg);
+    z-index: -1;
+    transform: rotateX(180deg);
+  }
+  .envelope-letter {
+    position: absolute;
+    inset: 6% 6% 8%;
+    border-radius: 4px;
+    background: linear-gradient(170deg, #fffefb, #fdf8ef);
+    transition: transform 0.8s 1.05s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .envelope[data-open="true"] .envelope-letter {
+    view-transition-name: letter;
+    transform: translateY(-72%);
+  }
+
+  .passcode-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #4a1c1273;
+    color: inherit;
+    opacity: 0;
+    transition: opacity 0.3s, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+  }
+  .passcode-dialog::backdrop {
+    background: none;
+  }
+  .passcode-dialog[open] {
+    opacity: 1;
+    animation: fade 0.3s ease-out;
+  }
+  .passcode-dialog[open] .paper {
+    animation: settle 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
   }
   .seal-half {
     transition: transform 0.5s cubic-bezier(0.3, 0, 0.7, 1), opacity 0.4s 0.15s;
@@ -305,7 +342,20 @@ textarea {
 }
 .unfold {
   transform-origin: top;
-  animation: unfold 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+  view-transition-name: letter;
+}
+@supports not (view-transition-name: none) {
+  .unfold {
+    animation: unfold 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+}
+::view-transition-group(letter) {
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
 }
 .veil {
   animation: fade 0.35s ease-out;

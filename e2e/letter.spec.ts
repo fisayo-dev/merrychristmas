@@ -37,9 +37,10 @@ test("write, seal, share and open a letter", async ({ page, browser, contextOpti
   await expect(reader.getByText("For xxx")).toBeVisible();
   expect(await reader.content()).not.toMatch(/Ada|Tobi|chin chin/);
 
+  await reader.getByRole("button", { name: "Open the letter" }).click();
   await reader.getByLabel("What’s the passcode?").fill("wrong-guess-10");
   await reader.getByRole("button", { name: "Break the seal" }).click();
-  await expect(reader.getByText("4 tries left")).toBeVisible();
+  await expect(reader.getByText("Incorrect passcode. 4 tries left.")).toBeVisible();
 
   await reader.getByLabel("What’s the passcode?").fill(passcode.toUpperCase());
   await reader.getByRole("button", { name: "Break the seal" }).click();
@@ -52,7 +53,8 @@ test("write, seal, share and open a letter", async ({ page, browser, contextOpti
   await expect(reader).toHaveURL(/\/write$/);
   await expect.poll(() => reader.content()).not.toContain("chin chin");
   await reader.goBack();
-  await expect(reader.getByRole("button", { name: "Break the seal" })).toBeVisible();
+  await expect(reader.getByRole("dialog")).toBeHidden();
+  await reader.getByRole("button", { name: "Open the letter" }).click();
   await expect(reader.getByLabel("What’s the passcode?")).toHaveValue("");
   await visitor.close();
   expect(problems).toEqual([]);
@@ -61,6 +63,7 @@ test("write, seal, share and open a letter", async ({ page, browser, contextOpti
 test("five wrong passcodes freeze the seal", async ({ page }) => {
   const { link, passcode } = await send(page);
   await page.goto(link);
+  await page.getByRole("button", { name: "Open the letter" }).click();
   const guess = async (text: string) => {
     await page.getByLabel("What’s the passcode?").fill(text);
     await page.getByRole("button", { name: "Break the seal" }).click();
