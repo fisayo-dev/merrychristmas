@@ -6,7 +6,7 @@ import { Art } from "./art";
 
 export function Bells({ className = "" }: { className?: string }) {
   const [rings, setRings] = useState(0);
-  const swing = rings ? "ring" : "";
+  const swing = rings ? "jingle" : "";
   return (
     <button
       type="button"

@@ -321,8 +321,8 @@ textarea {
   transform-origin: top;
   animation: hang 6s ease-in-out infinite alternate;
 }
-.ring {
-  animation: ring 2.2s cubic-bezier(0.3, 0.1, 0.4, 1);
+.jingle {
+  animation: jingle 2.2s cubic-bezier(0.3, 0.1, 0.4, 1);
 }
 .snowman {
   animation: sway 5.5s ease-in-out infinite;
@@ -386,7 +386,7 @@ main[inert] * {
   from { transform: rotate(-1.6deg); }
   to { transform: rotate(1.6deg); }
 }
-@keyframes ring {
+@keyframes jingle {
   15% { transform: rotate(13deg); }
   35% { transform: rotate(-10deg); }
   55% { transform: rotate(6deg); }

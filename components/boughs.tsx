@@ -25,7 +25,7 @@ function Bauble({
         type="button"
         tabIndex={-1}
         aria-hidden
-        className={`-mt-1 block w-full origin-top rounded-full ${taps ? "ring" : ""}`}
+        className={`-mt-1 block w-full origin-top rounded-full ${taps ? "jingle" : ""}`}
         onClick={() => {
           setTaps(taps + 1);
           chime(note + taps);

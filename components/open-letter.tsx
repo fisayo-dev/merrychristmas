@@ -39,7 +39,6 @@ export function OpenLetter({ id, salt }: { id: string; salt: string }) {
   const [error, setError] = useState("");
   const [shaking, setShaking] = useState(false);
   const [letter, setLetter] = useState<Letter | null>(null);
-  const title = useId();
   const hint = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -153,7 +152,7 @@ export function OpenLetter({ id, salt }: { id: string; salt: string }) {
         Tap the letter to open it
       </p>
 
-      <dialog ref={dialog} aria-labelledby={title} onCancel={dismiss} className="passcode-dialog">
+      <dialog ref={dialog} aria-label="Passcode" onCancel={dismiss} className="passcode-dialog">
         <div
           className="flex min-h-full items-center justify-center px-4 py-16"
           onClick={(event) => event.target === event.currentTarget && dismiss()}
@@ -161,7 +160,7 @@ export function OpenLetter({ id, salt }: { id: string; salt: string }) {
           <div className={`w-full max-w-md ${shaking ? "nudge" : ""}`} onAnimationEnd={() => setShaking(false)}>
             <form className="paper px-9 pb-10 pt-14" onSubmit={open}>
               <label className="block">
-                <span id={title} className="block text-center font-display text-3xl text-ruby">
+                <span className="block text-center font-display text-3xl text-ruby">
                   What’s the passcode?
                 </span>
                 <input
