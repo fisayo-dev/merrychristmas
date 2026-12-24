@@ -200,6 +200,30 @@ textarea {
     background: var(--gilt);
   }
 
+  /* A paper gift tag: gilt edge, clipped corners and a brass eyelet. */
+  .gift-tag {
+    filter: drop-shadow(0 8px 10px #6b451c33);
+  }
+  .gift-tag-face {
+    position: relative;
+    isolation: isolate;
+  }
+  .gift-tag-face::before,
+  .gift-tag-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--gilt);
+    clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 calc(100% - 26px), 0 26px);
+  }
+  .gift-tag-face::after {
+    inset: 1.5px;
+    background:
+      radial-gradient(circle at 30px 50%, #8d0f1a 0 5px, #d29a3c 6px 8.5px, transparent 9.5px),
+      linear-gradient(170deg, #fffefb, #fbf0da);
+  }
+
   .envelope {
     position: relative;
     width: 100%;

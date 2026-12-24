@@ -350,7 +350,7 @@ function Sent({
       </Envelope>
       <div className="mt-8">
         <h1 className="text-center font-display text-3xl text-ruby">Sealed. Now send it.</h1>
-        <p className="mt-4 truncate rounded bg-[#f8e9cc] px-3 py-2 text-sm" data-testid="link">{link}</p>
+        <p className="mt-4 truncate rounded-full bg-[#f8e9cc] px-5 py-2.5 text-sm" data-testid="link">{link}</p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <CopyButton text={link} label="Copy link" className="btn" />
           <a
@@ -371,15 +371,16 @@ function Sent({
             </button>
           )}
         </div>
-        <div className="mt-7 border-t border-[#d9b06a] pt-5">
-          <p className="text-sm text-bark">Tell them the passcode another way</p>
-          <div className="mt-1 flex items-center justify-between gap-3">
-            <strong className="text-xl [overflow-wrap:anywhere]" data-testid="passcode">{passcode}</strong>
-            <CopyButton
-              text={passcode}
-              label="Copy"
-              className="link min-h-11 px-2"
-            />
+        <p className="mt-8 text-center text-sm text-bark">seend the passcode directly</p>
+        <div className="gift-tag mt-3">
+          <div className="gift-tag-face flex min-h-20 items-center justify-between gap-3 py-3 pl-16 pr-4">
+            <strong
+              className="min-w-0 text-xl font-medium tracking-wide text-wine [overflow-wrap:anywhere]"
+              data-testid="passcode"
+            >
+              {passcode}
+            </strong>
+            <CopyButton text={passcode} label="Copy" className="link min-h-11 shrink-0 px-2" />
           </div>
         </div>
       </div>
