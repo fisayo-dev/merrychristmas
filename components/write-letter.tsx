@@ -264,7 +264,7 @@ function Seal({
     <form className="rise mx-auto max-w-md" onSubmit={submit}>
       <Envelope name={to} />
       <div className="mt-8">
-        <label className="block">
+        <label className="block text-center">
           <span className="font-display text-2xl text-ruby">Choose a passcode</span>
           <input
             className="field mt-3"
