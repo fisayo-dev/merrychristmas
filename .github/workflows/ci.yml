@@ -30,6 +30,8 @@ jobs:
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # DATABASE_URL_UNPOOLED is stored in this environment.
+    environment: production
     timeout-minutes: 5
     # One migration at a time, and never cancelled halfway.
     concurrency:

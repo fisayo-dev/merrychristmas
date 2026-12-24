@@ -45,7 +45,7 @@ npm run test:e2e   # full flow in Chrome, on an in-memory database
 
 ## Database changes
 
-Edit `lib/server/schema.ts`, run `npm run db:generate`, and commit the new file in `drizzle/`. GitHub Actions applies it when it reaches `main`, using the `DATABASE_URL_UNPOOLED` repository secret.
+Edit `lib/server/schema.ts`, run `npm run db:generate`, and commit the new file in `drizzle/`. GitHub Actions applies it when it reaches `main`, using the `DATABASE_URL_UNPOOLED` secret in the `production` environment.
 
 ## Credits
 
